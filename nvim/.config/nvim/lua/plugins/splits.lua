@@ -2,12 +2,13 @@
 ---@type LazySpec[]
 return {
   {
-    "mrjones2014/smart-splits.nvim",
-    -- v3 dropped the herdr backend and herdr-plugin.toml
-    tag = "v2.1.1-final",
+    "smart-splits-nvim/smart-splits.nvim",
+    version = "^3.0.0",
+    dependencies = { { "rawnly/smart-splits-backend-rex", opts = {} } },
     opts = {
       ignored_filetypes = { "snacks_picker_list" },
-      at_edge = "stop",
+      move = { at_edge = "stop" },
+      mux = { backend = "smart-splits-backend-rex" },
     },
     keys = {
       {
@@ -40,30 +41,30 @@ return {
           require("smart-splits").move_cursor_previous()
         end,
       },
-      -- {
-      --   "<A-h>",
-      --   function()
-      --     require("smart-splits").resize_left()
-      --   end,
-      -- },
-      -- {
-      --   "<A-l>",
-      --   function()
-      --     require("smart-splits").resize_right()
-      --   end,
-      -- },
-      -- {
-      --   "<A-j>",
-      --   function()
-      --     require("smart-splits").resize_down()
-      --   end,
-      -- },
-      -- {
-      --   "<A-k>",
-      --   function()
-      --     require("smart-splits").resize_up()
-      --   end,
-      -- },
+      {
+        "<A-h>",
+        function()
+          require("smart-splits").resize_left()
+        end,
+      },
+      {
+        "<A-l>",
+        function()
+          require("smart-splits").resize_right()
+        end,
+      },
+      {
+        "<A-j>",
+        function()
+          require("smart-splits").resize_down()
+        end,
+      },
+      {
+        "<A-k>",
+        function()
+          require("smart-splits").resize_up()
+        end,
+      },
     },
   },
 }

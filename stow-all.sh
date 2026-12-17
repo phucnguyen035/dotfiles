@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET="${HOME}"
-PACKAGES=(nvim zellij ghostty agents fish herdr)
+PACKAGES=(nvim zellij ghostty agents fish herdr rex)
 STOW_ARGS=()
 
 usage() {
