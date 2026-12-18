@@ -194,6 +194,9 @@ return {
         enabled = false,
       },
       picker = {
+        formatters = {
+          file = { min_width = 72 },
+        },
         sources = {
           explorer = {
             hidden = true,
