@@ -1,11 +1,18 @@
+-- `biome-check` comes from LazyVim's `lang.typescript.biome` extra. `oxfmt` is
+-- added here instead of the `lang.typescript.oxc` extra, which runs it in every
+-- project, even ones formatted by Biome.
 ---@param opts conform.setupOpts
-local setup_ts_formatter = function(opts)
+local setup_oxfmt = function(opts)
   local support = {
     "javascript",
     "javascriptreact",
     "typescript",
     "typescriptreact",
     "json",
+    "jsonc",
+    "vue",
+    "svelte",
+    "astro",
   }
 
   opts.formatters_by_ft = opts.formatters_by_ft or {}
@@ -13,11 +20,11 @@ local setup_ts_formatter = function(opts)
   for _, ft in ipairs(support) do
     opts.formatters_by_ft[ft] = opts.formatters_by_ft[ft] or {}
     ---@diagnostic disable-next-line: param-type-mismatch
-    table.insert(opts.formatters_by_ft[ft], "biome-check")
+    table.insert(opts.formatters_by_ft[ft], "oxfmt")
   end
 
   opts.formatters = opts.formatters or {}
-  opts.formatters["biome-check"] = {
+  opts.formatters.oxfmt = {
     require_cwd = true,
   }
 end
@@ -36,7 +43,7 @@ end
 return {
   "stevearc/conform.nvim",
   opts = function(_, opts)
-    setup_ts_formatter(opts)
+    setup_oxfmt(opts)
     setup_python_formatter(opts)
   end,
 }
