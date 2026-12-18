@@ -1,24 +1,34 @@
 ---
 name: exporting
-description: Export presentations to PDF, PPTX, PNG, or Markdown
+description: Export presentations to PDF, PPTX, PNG, Markdown, or standalone HTML
 ---
 
 # Exporting Slides
 
-Export presentations to PDF, PPTX, PNG, or Markdown.
+Export presentations to PDF, PPTX, PNG, Markdown, or standalone HTML.
 
 ## Browser Exporter
 
 Access at `http://localhost:3030/export`:
 - Select format and options
 - Preview and download
+- PPTX here is image-based; use the CLI for `pptx-editable`
 
 ## CLI Export
 
-Requires playwright:
+Static CLI exports require Playwright (standalone HTML does not):
 ```bash
 pnpm add -D playwright-chromium
 ```
+
+### Standalone HTML Export
+
+```bash
+slidev export --format html
+slidev export --format html --output presentation.html
+```
+
+Bundles JavaScript, CSS, and local assets into a single interactive HTML file with hash routing that opens directly in a browser without a server. Slides with `export: false` are excluded.
 
 ### PDF Export
 
@@ -53,7 +63,7 @@ slidev export --format md
 
 ### With Click Steps
 
-Export each click as separate page:
+Export each click as separate page (default for PPTX formats):
 ```bash
 slidev export --with-clicks
 ```
@@ -137,7 +147,7 @@ slidev export --wait 3000 --timeout 60000
 
 ### Wrong Global Layer State
 
-Use `--per-slide` or use `slide-top.vue` instead of `global-top.vue`.
+Use `--per-slide` (not supported with `pptx-editable`) or use `slide-top.vue` instead of `global-top.vue`.
 
 ### Broken Emojis
 
