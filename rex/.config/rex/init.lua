@@ -6,6 +6,12 @@ amber.setup({
   },
 })
 
+local leader = "ctrl+a"
+-- press the leader twice to send it to the terminal
+rex.bind(leader .. ">" .. leader, "pane.send_key", { key = leader })
+-- leader then ? lists the keys that can come next (US layout)
+rex.bind(leader .. ">shift+/", "client.key_hints.show")
+
 -- smart-splits: forwards the key to Neovim when it is in the foreground
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
   rex.bind("ctrl+" .. key, "smart_splits_focus", { direction = direction, key = "ctrl+" .. key })
@@ -36,3 +42,4 @@ rex.action({
   end,
 })
 rex.bind("alt+shift+g", "float_lazygit")
+rex.bind(leader .. ">g", "float_lazygit")
